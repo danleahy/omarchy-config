@@ -1,0 +1,6 @@
+export HOME=/home/daniel
+export XDG_CONFIG_HOME=/home/daniel/.config
+export XDG_STATE_HOME=/home/daniel/.local/state
+export XDG_DATA_HOME=/home/daniel/.local/share
+export XDG_CACHE_HOME=/home/daniel/.cache
+export AQ_DRM_DEVICES=/dev/dri/card1
