@@ -419,12 +419,27 @@
 ;;; ============================================================================
 
 (global-set-key (kbd "C-c l") #'org-store-link)
+;; Bind C-c a to open the Org Agenda dispatcher
 (global-set-key (kbd "C-c a") #'org-agenda)
 (global-set-key (kbd "C-c c") #'org-capture)
 
-(let ((todo-file (expand-file-name "~/todos/1.org")))
-  (when (file-exists-p todo-file)
-    (setq org-agenda-files (list todo-file))))
+;; Tell Org Agenda which files to scan
+(setq org-agenda-files (list "~/org/inbox.org"
+			     "~/org/work.org"
+                             "~/org/home.org"))
+
+;; Create the agenda files (and parent directories) if they don't exist
+(dolist (file org-agenda-files)
+  (unless (file-exists-p file)
+    (make-empty-file file t)))
+
+
+;; Optional: add a CLOSED timestamp when you finish a task
+(setq org-log-done t)
+
+;; (let ((todo-file (expand-file-name "~/todos/1.org")))
+;;   (when (file-exists-p todo-file)
+;;     (setq org-agenda-files (list todo-file))))
 
 (setq org-babel-python-command "python3")
 
